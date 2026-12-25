@@ -6,7 +6,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 
-public record Reward(Menu menu, String name, int slot, long cooldown, List<String> claimCommands,
+public record Reward(Menu menu, String name, int slot, long cooldown, boolean waitBeforeFirstClaim, List<String> claimCommands,
                      List<Map<?, ?>> claimItems, ItemStack claimableItem, ItemStack unclaimableItem,
                      @Nullable String claimPermission, ItemStack noPermissionItem) {
 
@@ -16,6 +16,7 @@ public record Reward(Menu menu, String name, int slot, long cooldown, List<Strin
                 "name='" + name + '\'' +
                 ", slot=" + slot +
                 ", cooldown=" + cooldown +
+                ", waitBeforeFirstClaim=" + waitBeforeFirstClaim +
                 ", claimCommands=" + claimCommands +
                 ", claimItems=" + claimItems +
                 ", claimableItem=" + claimableItem +

@@ -30,6 +30,7 @@ example:
   # in seconds
   # you can set it to -1 for it to never automatically refresh
   cooldown: 86400
+  wait-before-first-claim: false
   # you can create as many item/command rewards as you would like!
   # these will be run/given when a player claims this reward
   claim-commands:
@@ -59,6 +60,7 @@ example:
 permission-example:
   slot: 15
   cooldown: 86400
+  wait-before-first-claim: false
   # you can set the permission to any value, it does not have to start with axrewards
   permission: "axrewards.permissionreward"
   claim-commands:

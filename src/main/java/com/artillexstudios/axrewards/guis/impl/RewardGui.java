@@ -85,7 +85,7 @@ public class RewardGui extends GuiFrame {
                     continue;
                 }
 
-                long lastClaim = AxRewards.getDatabase().getLastClaim(player, reward);
+                long lastClaim = MenuManager.getCooldownStart(player, reward);
                 if (!MenuManager.canClaimReward(reward, lastClaim)) {
                     long next = lastClaim - System.currentTimeMillis() + reward.cooldown();
                     Map<String, String> replacements = Map.of("%time%", TimeUtils.fancyTime(next));
@@ -100,7 +100,7 @@ public class RewardGui extends GuiFrame {
                 }
 
                 super.createItem(reward.name() + ".claimable", reward.name(), event -> {
-                    long lastClaim2 = AxRewards.getDatabase().getLastClaim(player, reward);
+                    long lastClaim2 = MenuManager.getCooldownStart(player, reward);
                     if (!MenuManager.canClaimReward(reward, lastClaim2)) {
                         open();
                         return;

@@ -50,6 +50,7 @@ public class MenuManager {
                         route,
                         s.getInt("slot"),
                         cd == -1 ? -1 : s.getLong("cooldown") * 1_000L,
+                        s.getBoolean("wait-before-first-claim", false),
                         s.getStringList("claim-commands"),
                         s.getMapList("claim-items"),
                         ItemBuilder.create(claimableSection).get(),
@@ -92,7 +93,7 @@ public class MenuManager {
     public static int getClaimable(Player player, Menu menu) {
         int am = 0;
         for (Reward reward : menu.rewards()) {
-            long lastClaim = AxRewards.getDatabase().getLastClaim(player, reward);
+            long lastClaim = getCooldownStart(player, reward);
             boolean canClaim = canClaimReward(reward, lastClaim);
 
             String permission = reward.claimPermission();
@@ -101,6 +102,15 @@ public class MenuManager {
             if (canClaim && hasPermission) am++;
         }
         return am;
+    }
+
+    public static long getCooldownStart(Player player, Reward reward) {
+        long lastClaim = AxRewards.getDatabase().getLastClaim(player, reward);
+        boolean neverClaimed = lastClaim == 0;
+        if (neverClaimed && reward.waitBeforeFirstClaim() && reward.cooldown() > 0) {
+            return player.getFirstPlayed();
+        }
+        return lastClaim;
     }
 
     public static boolean canClaimReward(Reward reward, long lastClaim) {
